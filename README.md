@@ -1,4 +1,4 @@
-# Google Cloud Vision Web Detection — LiteLLM `CustomLLM`
+# litellm-vision-web-detection
 
 Integração in-process do recurso **Web Detection** da Google Cloud Vision API (`POST /v1/images:annotate`) como um `CustomLLM` no **LiteLLM Proxy** (`custom_provider_map`), pronta para ser plugada em um gateway existente (ex.: **GenPlat**) **sem rebuild de imagem Docker**.
 
