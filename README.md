@@ -1,6 +1,6 @@
 # litellm-vision-web-detection
 
-Integração in-process do recurso **Web Detection** da Google Cloud Vision API (`POST /v1/images:annotate`) como um `CustomLLM` no **LiteLLM Proxy** (`custom_provider_map`), pronta para ser plugada em um gateway existente (ex.: **GenPlat**) **sem rebuild de imagem Docker**.
+Integração in-process do recurso **Web Detection** da Google Cloud Vision API (`POST /v1/images:annotate`) como um `CustomLLM` no **LiteLLM Proxy** (`custom_provider_map`), pronta para ser plugada em um gateway existente **sem rebuild de imagem Docker**.
 
 Herdando nativamente do LiteLLM Proxy: Virtual Keys, RBAC, rate limits, budgets e tracking de custo (`1 prompt_token = 1 imagem = $0.0035`).
 
@@ -41,8 +41,7 @@ litellm-vision-web-detection/
 
 ---
 
-## Como plugar no LiteLLM Proxy (GenPlat)
-
+## Como plugar no LiteLLM Proxy 
 ### 1. Montar o handler como ConfigMap / Volume read-only
 
 Monte `custom_handlers/` na imagem oficial stock do LiteLLM (sem alterar `Dockerfile`):
@@ -153,7 +152,7 @@ RUN_GCP_E2E=1 E2E_IMAGE_PATH=/caminho/imagem.jpg \
 
 ### Gate antes de atualizar a versão pinada do LiteLLM
 
-Antes de promover qualquer nova tag da imagem do LiteLLM no GenPlat:
+Antes de promover qualquer nova tag da imagem do LiteLLM:
 
 ```bash
 uv run pytest tests/test_litellm_contract.py tests/test_proxy_integration.py
